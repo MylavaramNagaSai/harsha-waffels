@@ -1,6 +1,5 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAuth, type Auth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
 const clean = (val?: string) => (val ?? "").trim().replace(/^["']|["']$/g, "");
@@ -19,5 +18,3 @@ const databaseId = clean(process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID) || "defau
 
 export const db = getFirestore(app, databaseId);
 export const storage = getStorage(app);
-export const auth: Auth =
-  typeof window !== "undefined" ? getAuth(app) : (null as unknown as Auth);
