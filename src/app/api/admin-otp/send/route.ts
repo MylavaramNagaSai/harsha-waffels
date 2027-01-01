@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import {
   generateOtpCode,
@@ -19,7 +20,7 @@ export async function POST() {
     const response = NextResponse.json({ ok: true, email });
     response.cookies.set(OTP_CHALLENGE_COOKIE, `${expiresAt}.${signature}`, {
       httpOnly: true,
-      sameSite: "lax",
+      sameSite: "strict",
       secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 300,

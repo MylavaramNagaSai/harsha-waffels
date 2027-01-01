@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { ADMIN_SESSION_COOKIE, OTP_CHALLENGE_COOKIE } from "@/lib/adminOtp";
 
