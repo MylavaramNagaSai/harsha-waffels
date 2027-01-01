@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-dark-choc: #240701;
+  --bg-card: #320c03;
+  --bg-card-elevated: #421206;
+  --gold-main: #fab20a;
+  --gold-bright: #fdd90c;
+  --gold-border: #f5ca49;
+  --pink-accent: #f632ab;
+  --pink-soft: #f496bb;
+  --cream-white: #fcf9ee;
+  --vanilla-cream: #fdf0c2;
+  --caramel-orange: #e5830f;
+  --caramel-deep: #be4f05;
+  --cherry-red: #d10d1f;
+  --choc-shadow: #7e2107;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-dark-choc);
+  color: var(--cream-white);
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dotted price leader matching the physical Waffles menu board */
+.menu-dotted-leader {
+  flex: 1;
+  border-bottom: 1.5px dotted rgba(245, 202, 73, 0.35);
+  margin: 0 8px 4px 8px;
+  min-width: 16px;
 }
